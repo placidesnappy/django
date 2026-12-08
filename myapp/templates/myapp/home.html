@@ -1,11 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJANGO</title>
-</head>
-<body>
-    WELCOME TO MY DJANGO PROJECT
-</body>
-</html>
+{% extends "myapp/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Welcome to My Django Project</h2>
+    <p class="meta">A clean hands-on example of Django's three model relationships.</p>
+    <div class="grid">
+        <div class="card">
+            <h3>1. One-to-One</h3>
+            <p><strong>User &harr; Profile</strong><br>Each user can have one personal profile.</p>
+            <a class="btn btn-primary" href="{% url 'user_list' %}">View Users &amp; Profiles</a>
+        </div>
+        <div class="card">
+            <h3>2. One-to-Many</h3>
+            <p><strong>User &rarr; Posts</strong><br>Each user can write multiple blog posts.</p>
+            <a class="btn btn-primary" href="{% url 'post_list' %}">View All Posts</a>
+        </div>
+        <div class="card">
+            <h3>3. Many-to-Many</h3>
+            <p><strong>Post &harr; Tags</strong><br>Posts can have multiple tags, shared across posts.</p>
+            <a class="btn btn-primary" href="{% url 'tag_list' %}">View All Tags</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

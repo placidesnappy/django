@@ -1,17 +1,21 @@
 {% extends "myapp/base.html" %}
 {% block title %}Posts by {{ author.username }}{% endblock %}
 {% block content %}
-<h2>Posts by {{ author.username }} ({{ posts|length }})</h2>
-<p><a href="{% url 'post_create' author.id %}">+ Write a post</a></p>
-<ul>
-    {% for post in posts %}
-        <li>
-        <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
-        ({{ post.created_at|date:"d M Y" }})
-        </li>
-    {% empty %}
-        <li>{{ author.username }} has not written any posts yet.</li>
-    {% endfor %}
-</ul>
-<a href="{% url 'user_list' %}">Back to users</a>
+<div class="card">
+    <h2>Posts by {{ author.username }} ({{ posts|length }})</h2>
+    <div class="actions" style="margin-top: 0; margin-bottom: 1rem;">
+        <a class="btn btn-primary" href="{% url 'post_create' author.id %}">+ Write a post</a>
+        <a class="btn btn-secondary" href="{% url 'user_list' %}">Back to users</a>
+    </div>
+    <ul class="clean-list">
+        {% for post in posts %}
+            <li>
+                <strong><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></strong>
+                <span class="meta">({{ post.created_at|date:"d M Y" }})</span>
+            </li>
+        {% empty %}
+            <li>{{ author.username }} has not written any posts yet.</li>
+        {% endfor %}
+    </ul>
+</div>
 {% endblock %}

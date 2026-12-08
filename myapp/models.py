@@ -26,11 +26,17 @@ class Post(models.Model):
         blank=True,
     )
 
+    class Meta:
+        ordering = ["-created_at"]  # newest first
+
+    def __str__(self):
+        return self.title
+
 class Tag(models.Model):
     name = models.CharField(max_length=30, unique=True)
 
     class Meta:
-        ordering = ["name"] # newest first
+        ordering = ["name"]
 
     def __str__(self):
-        return self.title
+        return self.name
